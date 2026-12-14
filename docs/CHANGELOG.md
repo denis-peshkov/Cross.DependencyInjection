@@ -15,7 +15,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dep
 
 ### Tests
 
-- Added `Cross.DependencyInjection.Tests` (nested / single context dispose behavior).
+- Added `Cross.DependencyInjection.Tests` (accessor get/set, nested / single context dispose, double dispose, missing registration).
 
 ### Packaging / CI
 
