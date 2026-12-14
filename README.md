@@ -57,10 +57,12 @@ When you create or enter a scope, wrap it so ambient code can resolve the same p
 using var scope = serviceProvider.CreateScope();
 using (new ScopeServiceProviderAccessorContext(scope.ServiceProvider))
 {
-    // Nested / async code can resolve IScopeServiceProviderAccessor
-    // and use .ServiceProvider for the current scope.
+    // Code in this scope (including deeper calls / await) can resolve
+    // IScopeServiceProviderAccessor and use .ServiceProvider for the current scope.
 }
 ```
+
+Nested contexts are supported: disposing an inner context restores the outer ambient provider.
 
 Resolve the accessor where needed:
 

@@ -10,7 +10,12 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dep
 
 - Multi-target `net6.0`–`net11.0` (was `net7.0` only).
 - Per-TFM `Microsoft.Extensions.DependencyInjection.Abstractions` (6.0.0 / 7.0.0 / 8.0.2 / 9.0.14 / 10.0.14 / 11.0.1).
+- `ScopeServiceProviderAccessorContext` restores the previous ambient `IServiceProvider` on dispose (nested contexts safe).
 - License changed from MIT to Apache-2.0 (`LICENSE.md`, nuspec SPDX).
+
+### Tests
+
+- Added `Cross.DependencyInjection.Tests` (nested / single context dispose behavior).
 
 ### Packaging / CI
 

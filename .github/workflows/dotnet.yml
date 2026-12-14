@@ -107,6 +107,7 @@ jobs:
             -Dsonar.projectName=Cross.DependencyInjection
             -Dsonar.cs.opencover.reportsPaths=TestResults/**/coverage.opencover.xml
             -Dsonar.sources=Cross.DependencyInjection/
+            -Dsonar.tests=Cross.DependencyInjection.Tests/
             -Dsonar.qualitygate.wait=${{ env.QUALITY_GATE_WAIT }}
             -Dsonar.verbose=true
         env:
@@ -145,7 +146,7 @@ jobs:
           git config --global user.email 'denis.peshkov@outlook.com'
           git remote set-url origin https://x-access-token:${{ secrets.TAGTOKEN }}@github.com/${{ github.repository }}
           # Prefer remote tip when present so a partial create+failed-push rerun stays safe.
-          LS_OUT="$(git ls-remote --tags origin "refs/tags/v${{ env.semVer }}" || true)"
+          LS_OUT="$(git ls-remote --tags origin "refs/tags/v${{ env.semVer }}" "refs/tags/v${{ env.semVer }}^{}" || true)"
           if [ -n "${LS_OUT}" ]; then
             # Annotated → peeled ^{} commit; lightweight → tag tip.
             REMOTE="$(printf '%s\n' "${LS_OUT}" | awk '/\^\{\}$/ { print $1; exit }')"

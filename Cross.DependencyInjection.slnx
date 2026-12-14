@@ -8,4 +8,5 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="Cross.DependencyInjection/Cross.DependencyInjection.csproj" />
+  <Project Path="Cross.DependencyInjection.Tests/Cross.DependencyInjection.Tests.csproj" />
 </Solution>
